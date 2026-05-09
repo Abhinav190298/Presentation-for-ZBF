@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI for Professionals & Markets — Day 1 · CA Abhinav Sharma · 09 May 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --navy-900:#061629; --navy-800:#0A2540; --navy-700:#133456; --navy-600:#1d4778;
+  --gold-500:#C9A961; --gold-400:#d6bb7a; --gold-300:#e5d4a1; --gold-200:#f0e3bd; --gold-100:#f7eed3;
+  --cream-50:#FAFAF7; --cream-100:#F4F2EB; --cream-200:#E9E5D8;
+  --ink-900:#1A1A1A; --ink-700:#2d2d2d; --ink-600:#4b5563; --ink-500:#6B7280; --ink-400:#9ca3af; --ink-300:#c8ccd1;
+  --coral-500:#E94B3C; --coral-400:#ee6f63; --coral-100:#fde4e1;
+  --green-700:#2D6A4F; --green-500:#40916C; --green-100:#d4ead9;
+  --blue-500:#2563EB; --blue-100:#dbeafe;
+  --purple-500:#8B5CF6; --purple-100:#ede9fe;
+  --teal-500:#0EA5A4; --teal-100:#ccfbf1;
+  --shadow-soft:0 10px 40px rgba(6,22,41,.08);
+  --shadow-deep:0 20px 60px rgba(6,22,41,.16);
+  --r-sm:8px; --r-md:14px; --r-lg:22px; --r-xl:32px;
+  --serif:'Playfair Display',Georgia,serif; --sans:'Inter',-apple-system,sans-serif; --mono:'JetBrains Mono','SF Mono',Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100vh;overflow:hidden;background:var(--ink-900);font-family:var(--sans);color:var(--ink-900);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.deck{position:relative;width:100vw;height:100vh}
+
+.slide{position:absolute;inset:0;width:100%;height:100%;display:none;background:var(--cream-50);overflow:hidden;padding:5vh 6vw 7vh 6vw}
+.slide.active{display:flex;flex-direction:column;animation:slideIn .55s cubic-bezier(.16,1,.3,1)}
+@keyframes slideIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+.hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 32px;z-index:100;pointer-events:none}
+.hud-progress{flex:1;height:3px;background:rgba(10,37,64,.08);border-radius:2px;overflow:hidden;margin-right:24px}
+.hud-progress-bar{height:100%;background:linear-gradient(90deg,var(--gold-500),var(--navy-800));width:0%;transition:width .4s ease}
+.hud-counter{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink-500);letter-spacing:.06em;background:rgba(255,255,255,.85);padding:4px 12px;border-radius:999px;pointer-events:auto}
+.hud-counter strong{color:var(--navy-800);font-weight:700}
+
+.slide-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3.4vh}
+.section-tag{display:inline-flex;align-items:center;gap:12px}
+.section-tag .num{font-family:var(--mono);font-size:.78rem;font-weight:700;color:var(--gold-500);background:var(--cream-100);padding:4px 10px;border-radius:4px;letter-spacing:.08em}
+.section-tag .label{font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--ink-500);text-transform:uppercase;letter-spacing:.16em}
+.brand-mark{font-family:var(--serif);font-size:.92rem;font-weight:600;color:var(--navy-800);letter-spacing:.01em}
+.brand-mark .accent{color:var(--gold-500)}
+.brand-mark .div{color:var(--ink-300);margin:0 .4rem}
+
+.controls{position:fixed;bottom:24px;right:24px;display:flex;gap:8px;z-index:100}
+.ctrl-btn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(10,37,64,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);font-size:18px;color:var(--navy-800);cursor:pointer;transition:all .2s;box-shadow:var(--shadow-soft);font-family:var(--mono)}
+.ctrl-btn:hover{background:var(--navy-800);color:var(--cream-50);transform:translateY(-2px)}
+
+.eyebrow{font-family:var(--mono);font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--gold-500)}
+.eyebrow.navy{color:var(--navy-700)}
+.eyebrow.coral{color:var(--coral-500)}
+
+h1.display{font-family:var(--serif);font-size:clamp(2.6rem,5vw,4.4rem);font-weight:800;line-height:1.04;letter-spacing:-.02em;color:var(--navy-900)}
+h1.display em{color:var(--gold-500);font-style:italic;font-weight:700}
+h1.display .hl{background:linear-gradient(180deg,transparent 60%,var(--gold-200) 60%);padding:0 4px}
+
+h2.section{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.6rem);font-weight:700;line-height:1.06;letter-spacing:-.015em;color:var(--navy-900)}
+h2.section em{color:var(--gold-500);font-style:italic;font-weight:700}
+h2.section .hl{background:linear-gradient(180deg,transparent 60%,var(--gold-200) 60%);padding:0 4px}
+
+h3.title{font-family:var(--serif);font-size:clamp(1.35rem,2.1vw,1.95rem);font-weight:700;line-height:1.2;color:var(--navy-800)}
+h3.title em{color:var(--gold-500);font-style:italic}
+
+h4.kicker{font-family:var(--sans);font-size:1.05rem;font-weight:600;color:var(--navy-800);letter-spacing:-.005em}
+
+.lead{font-size:clamp(.98rem,1.2vw,1.2rem);line-height:1.55;color:var(--ink-600);font-weight:400;max-width:64ch}
+.body{font-size:clamp(.88rem,.98vw,.98rem);line-height:1.55;color:var(--ink-700)}
+.tiny{font-size:.78rem;color:var(--ink-500);font-family:var(--mono);letter-spacing:.04em}
+
+/* COVER */
+.slide.cover{background:linear-gradient(135deg,var(--navy-900) 0%,var(--navy-800) 50%,var(--navy-700) 100%);color:var(--cream-50);padding:0}
+.slide.cover::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(201,169,97,.18),transparent 60%),radial-gradient(ellipse at 10% 80%,rgba(201,169,97,.10),transparent 50%);pointer-events:none}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,169,97,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,97,.04) 1px,transparent 1px);background-size:64px 64px;pointer-events:none}
+.cover-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;padding:6vh 6vw}
+.cover-top{display:flex;justify-content:space-between;align-items:flex-start}
+.cover-badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(201,169,97,.4);border-radius:999px;background:rgba(201,169,97,.08)}
+.cover-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--gold-500);box-shadow:0 0 12px var(--gold-400)}
+.cover-badge span{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;color:var(--gold-300);text-transform:uppercase;font-weight:600}
+.cover-meta{text-align:right;font-family:var(--mono);font-size:.78rem;color:var(--gold-300);letter-spacing:.1em;text-transform:uppercase;line-height:1.6}
+.cover-title{font-family:var(--serif);font-size:clamp(3.2rem,6.4vw,6.6rem);font-weight:800;line-height:.98;color:var(--cream-50);letter-spacing:-.025em;margin-bottom:24px}
+.cover-title em{color:var(--gold-400);font-style:italic;font-weight:600}
+.cover-sub{font-size:1.25rem;color:rgba(250,250,247,.72);font-weight:300;max-width:760px;line-height:1.5;font-family:var(--serif);font-style:italic}
+.cover-bottom{display:flex;justify-content:space-between;align-items:flex-end}
+.cover-presenter{display:flex;align-items:center;gap:16px}
+.cover-presenter-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold-500),var(--gold-400));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:1.4rem;color:var(--navy-900)}
+.cover-presenter-meta .name{font-weight:600;font-size:1.02rem;color:var(--cream-50);letter-spacing:.005em;display:flex;align-items:center;gap:10px}
+.cover-presenter-meta .title{font-size:.78rem;color:rgba(250,250,247,.6);font-family:var(--mono);letter-spacing:.06em;margin-top:4px}
+.cover-cta{font-family:var(--mono);font-size:.76rem;letter-spacing:.18em;color:rgba(201,169,97,.7);text-transform:uppercase}
+.li-icon{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;background:#0A66C2;color:#fff;flex-shrink:0}
+.li-icon svg{width:13px;height:13px;fill:currentColor}
+
+/* DIVIDER */
+.slide.divider{background:linear-gradient(135deg,var(--cream-50) 0%,var(--cream-100) 100%);justify-content:center;align-items:flex-start;padding:0 8vw}
+.slide.divider::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(to bottom,var(--gold-500),var(--gold-400))}
+.divider-num{font-family:var(--serif);font-size:clamp(8rem,18vw,22rem);font-weight:800;line-height:.85;color:var(--navy-800);opacity:.07;letter-spacing:-.04em;position:absolute;right:6vw;top:50%;transform:translateY(-50%)}
+.divider-content{position:relative;z-index:2;max-width:60ch}
+.divider-eyebrow{font-family:var(--mono);font-size:.88rem;letter-spacing:.25em;color:var(--gold-500);font-weight:700;text-transform:uppercase;margin-bottom:18px}
+.divider-title{font-family:var(--serif);font-size:clamp(2.8rem,5.5vw,5rem);font-weight:800;line-height:1.02;color:var(--navy-900);letter-spacing:-.02em;margin-bottom:24px;max-width:18ch}
+.divider-title em{color:var(--gold-500);font-style:italic;font-weight:700}
+.divider-sub{font-size:1.2rem;color:var(--ink-600);font-weight:400;max-width:54ch;line-height:1.5;font-family:var(--serif);font-style:italic}
+
+.slide-body{flex:1;display:flex;flex-direction:column;min-height:0;gap:2.4vh;justify-content:flex-start}
+.slide-headline{display:flex;flex-direction:column;gap:.7rem}
+.slide-headline .lead{margin-top:.4rem}
+
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-content:start}
+.cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-content:start}
+.cols-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-content:start}
+.cols-5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-content:start}
+.cols-2-3{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;align-content:start}
+.rows-2{grid-auto-rows:1fr}
+
+.card{background:#fff;border-radius:var(--r-md);padding:22px 22px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);display:flex;flex-direction:column;gap:12px;position:relative;min-height:0;overflow:hidden}
+.card-top{height:4px;position:absolute;top:0;left:0;right:0;background:var(--gold-500)}
+.card-top.navy{background:var(--navy-800)}
+.card-top.coral{background:var(--coral-500)}
+.card-top.green{background:var(--green-500)}
+.card-top.blue{background:var(--blue-500)}
+.card-top.purple{background:var(--purple-500)}
+.card-top.teal{background:var(--teal-500)}
+.card-title{font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--navy-900);line-height:1.2}
+.card-body{font-size:.92rem;line-height:1.5;color:var(--ink-700)}
+.card-body strong{color:var(--navy-900);font-weight:600}
+.card-foot{font-family:var(--mono);font-size:.7rem;color:var(--ink-500);letter-spacing:.04em;padding-top:10px;border-top:1px solid var(--cream-200);margin-top:auto}
+
+.pill{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.08em;font-family:var(--mono);text-transform:uppercase;align-self:flex-start}
+.pill.gold{background:var(--gold-200);color:var(--navy-800)}
+.pill.navy{background:var(--navy-800);color:var(--cream-50)}
+.pill.coral{background:var(--coral-500);color:#fff}
+.pill.green{background:var(--green-500);color:#fff}
+.pill.cream{background:var(--cream-100);color:var(--navy-800)}
+.pill.outline{border:1px solid var(--ink-300);color:var(--ink-700);background:transparent}
+.pill.purple{background:var(--purple-500);color:#fff}
+.pill.teal{background:var(--teal-500);color:#fff}
+
+.bullet-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.bullet-list li{position:relative;padding-left:18px;font-size:.92rem;line-height:1.45;color:var(--ink-700)}
+.bullet-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-500);position:absolute;left:0;top:.55em}
+.bullet-list.coral li::before{background:var(--coral-500)}
+.bullet-list.navy li::before{background:var(--navy-800)}
+.bullet-list.green li::before{background:var(--green-500)}
+.bullet-list.purple li::before{background:var(--purple-500)}
+.bullet-list.teal li::before{background:var(--teal-500)}
+.bullet-list strong{color:var(--navy-900);font-weight:600}
+
+.iconrow{width:42px;height:42px;border-radius:10px;background:var(--cream-100);display:flex;align-items:center;justify-content:center;color:var(--navy-800);flex-shrink:0}
+.iconrow svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+.quote{font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,2rem);font-style:italic;color:var(--navy-900);line-height:1.3;position:relative;padding-left:48px;font-weight:500}
+.quote::before{content:"\201C";position:absolute;left:0;top:-22px;font-size:5.5rem;color:var(--gold-500);line-height:1;font-family:var(--serif);font-weight:800}
+.quote em{color:var(--gold-500);font-weight:600}
+
+.insight{padding:14px 22px;background:var(--gold-100);border-left:4px solid var(--gold-500);border-radius:6px;font-family:var(--serif);font-style:italic;font-size:1.02rem;color:var(--navy-900);line-height:1.5}
+.insight strong{color:var(--navy-900);font-weight:700;font-style:normal}
+.insight.coral{background:var(--coral-100);border-left-color:var(--coral-500)}
+.insight.navy{background:var(--navy-800);border-left-color:var(--gold-500);color:var(--cream-50)}
+
+.point{opacity:0;transform:translateY(12px);transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1)}
+.point.visible{opacity:1;transform:translateY(0)}
+
+/* SLIDE 2 — WHY YOU SHOULD LISTEN */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-content:start;align-items:stretch}
+.why-card{background:#fff;border-radius:var(--r-lg);padding:28px 26px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.why-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px}
+.why-card.ca::before{background:linear-gradient(90deg,var(--gold-500),var(--gold-400))}
+.why-card.tr::before{background:linear-gradient(90deg,var(--blue-500),#60a5fa)}
+.why-card.bo::before{background:linear-gradient(90deg,var(--green-500),#86efac)}
+.why-card .wp{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.why-card.ca .wp{color:var(--gold-500)}
+.why-card.tr .wp{color:var(--blue-500)}
+.why-card.bo .wp{color:var(--green-700)}
+.why-card .wn{font-family:var(--serif);font-size:1.55rem;font-weight:800;color:var(--navy-900);line-height:1.15;letter-spacing:-.01em}
+.why-card .wd{font-family:var(--serif);font-style:italic;font-size:1.18rem;color:var(--ink-700);line-height:1.4;font-weight:500}
+.why-card .wd em{font-style:italic;font-weight:700}
+.why-card.ca .wd em{color:var(--gold-500)}
+.why-card.tr .wd em{color:var(--blue-500)}
+.why-card.bo .wd em{color:var(--green-700)}
+.why-card .wpoints{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.why-card .wpoints .wpt{font-size:.86rem;color:var(--ink-700);line-height:1.45;padding-left:16px;position:relative}
+.why-card .wpoints .wpt::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%}
+.why-card.ca .wpoints .wpt::before{background:var(--gold-500)}
+.why-card.tr .wpoints .wpt::before{background:var(--blue-500)}
+.why-card.bo .wpoints .wpt::before{background:var(--green-500)}
+.why-card .wfoot{font-family:var(--mono);font-size:.7rem;color:var(--ink-500);letter-spacing:.04em;padding-top:10px;border-top:1px dashed var(--cream-200);margin-top:auto}
+.why-banner{margin-top:14px;padding:18px 26px;background:linear-gradient(135deg,var(--navy-900),var(--navy-800));color:var(--cream-50);border-radius:var(--r-md);position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.why-banner::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold-500),var(--gold-400))}
+.why-banner .wbq{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--cream-50);line-height:1.4;flex:1;min-width:300px}
+.why-banner .wbq em{color:var(--gold-300);font-weight:600}
+.why-banner .wbtag{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;color:var(--gold-400);text-transform:uppercase;font-weight:700}
+
+/* ROADMAP */
+.roadmap{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;align-content:start;align-items:stretch;position:relative;max-width:980px;margin:0 auto;width:100%}
+.roadmap::before{content:"";position:absolute;left:8%;right:8%;top:38%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-300) 15%,var(--gold-500) 50%,var(--gold-300) 85%,transparent);z-index:0}
+.rmcard{background:#fff;border-radius:var(--r-lg);padding:28px 26px 26px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);position:relative;z-index:1}
+.rmcard .rmnum-tag{font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--gold-500);letter-spacing:.18em;text-transform:uppercase}
+.rmcard .rmnum{font-family:var(--serif);font-size:3.4rem;font-weight:800;color:var(--navy-900);line-height:1;letter-spacing:-.025em}
+.rmcard .rmname{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--navy-800);letter-spacing:-.005em}
+.rmcard .rmdesc{font-size:.92rem;color:var(--ink-600);line-height:1.5}
+.rmcard .rmlist{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.rmcard .rmlist li{font-size:.84rem;color:var(--ink-700);padding-left:14px;position:relative;line-height:1.45;list-style:none}
+.rmcard .rmlist li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold-500);position:absolute;left:0;top:.55em}
+.rmcard .rmdot{position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;background:var(--cream-50);border:3px solid var(--gold-500);box-shadow:0 0 0 4px var(--cream-50)}
+
+/* FLOW STEPS */
+.flow-steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch;align-content:start}
+.fstep{background:#fff;border-radius:var(--r-md);padding:22px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);text-align:center;align-items:center;position:relative;justify-content:center}
+.fstep .fnum{font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--gold-500);letter-spacing:.18em;text-transform:uppercase}
+.fstep .ficon{width:54px;height:54px;border-radius:14px;background:var(--gold-100);display:flex;align-items:center;justify-content:center;color:var(--navy-800)}
+.fstep .ficon svg{width:30px;height:30px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fstep .fname{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--navy-900)}
+.fstep .fdesc{font-size:.85rem;color:var(--ink-600);line-height:1.4}
+.flow-arrow{display:flex;align-items:center;color:var(--gold-500);font-size:1.6rem;font-weight:300;font-family:var(--mono)}
+
+.compare-q{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,1.4vw,1.3rem);color:var(--navy-900);text-align:center;padding:14px 22px;background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-soft);max-width:70ch;margin:0 auto;font-weight:500;border:1px solid var(--cream-200)}
+.compare-q::before{content:"\201C";color:var(--gold-500);margin-right:.3em;font-weight:700;font-style:normal}
+
+.iconcard{background:#fff;border-radius:var(--r-md);padding:16px 18px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);display:flex;flex-direction:column;gap:10px;position:relative;min-height:0}
+.iconcard .ico{width:36px;height:36px;border-radius:9px;background:var(--gold-100);display:flex;align-items:center;justify-content:center;color:var(--navy-800)}
+.iconcard .ico svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.iconcard h4{font-family:var(--sans);font-weight:600;font-size:.96rem;color:var(--navy-900);letter-spacing:-.005em}
+.iconcard p{font-size:.78rem;line-height:1.4;color:var(--ink-600)}
+
+/* STATS */
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-content:start}
+.stat{background:#fff;border-radius:var(--r-md);padding:22px 20px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);text-align:center;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-500),var(--gold-300))}
+.stat .snum{font-family:var(--serif);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:800;color:var(--gold-500);line-height:1;letter-spacing:-.02em}
+.stat .slab{font-size:.82rem;color:var(--ink-600);line-height:1.4}
+
+/* SECTOR SLIDE */
+.sector-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:22px;align-content:start;align-items:stretch}
+.sector-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.sector-stat{background:#fff;border-radius:var(--r-sm);padding:14px 12px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);text-align:center;display:flex;flex-direction:column;gap:4px}
+.sector-stat .ssnum{font-family:var(--serif);font-size:1.55rem;font-weight:800;line-height:1;letter-spacing:-.015em}
+.sector-stat .sslab{font-size:.7rem;color:var(--ink-500);line-height:1.3;font-family:var(--mono);letter-spacing:.04em}
+.sector-uses{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.uc{background:#fff;border-radius:var(--r-sm);padding:11px 14px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);display:flex;flex-direction:column;gap:3px;min-height:0}
+.uc .ucn{font-family:var(--serif);font-size:.96rem;font-weight:700;color:var(--navy-900);line-height:1.2}
+.uc .ucd{font-size:.74rem;color:var(--ink-600);line-height:1.4}
+.sector-prompt{background:var(--navy-900);color:var(--cream-100);border-radius:var(--r-md);padding:0;border:1px solid rgba(10,37,64,.2);overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.sector-prompt .sphd{padding:10px 16px;background:rgba(255,255,255,.04);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.06)}
+.sector-prompt .sptt{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--cream-50)}
+.sector-prompt .sptg{font-family:var(--mono);font-size:.6rem;font-weight:700;color:var(--gold-300);letter-spacing:.14em;text-transform:uppercase}
+.sector-prompt .spbd{padding:12px 16px;font-family:var(--mono);font-size:.74rem;line-height:1.5;color:var(--cream-100);flex:1}
+.sector-prompt .spbd .tag{color:var(--gold-300);font-weight:700}
+.sector-prompt .spbd .var{color:var(--coral-400)}
+
+/* SECTOR HERO */
+.sector-hero{background:#fff;border-radius:var(--r-lg);padding:24px 26px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.sector-hero::before{content:"";position:absolute;top:0;left:0;right:0;height:5px}
+.sector-hero.f::before{background:linear-gradient(90deg,var(--green-500),var(--green-700))}
+.sector-hero.t::before{background:linear-gradient(90deg,var(--blue-500),#60a5fa)}
+.sector-hero.m::before{background:linear-gradient(90deg,var(--purple-500),#c084fc)}
+.sector-hero .secp{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.sector-hero.f .secp{color:var(--green-700)}
+.sector-hero.t .secp{color:var(--blue-500)}
+.sector-hero.m .secp{color:var(--purple-500)}
+.sector-hero .secn{font-family:var(--serif);font-size:1.55rem;font-weight:800;color:var(--navy-900);line-height:1.1;letter-spacing:-.01em}
+.sector-hero .seci{font-family:var(--serif);font-style:italic;color:var(--ink-600);line-height:1.45;font-size:.95rem}
+
+/* PERSONA */
+.persona{background:#fff;border-radius:var(--r-lg);padding:22px 22px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.persona::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold-500)}
+.persona.cyan::before{background:var(--blue-500)}
+.persona.coral::before{background:var(--coral-500)}
+.persona.green::before{background:var(--green-500)}
+.persona.purple::before{background:var(--purple-500)}
+.persona .pl{font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--gold-500);letter-spacing:.18em;text-transform:uppercase}
+.persona.cyan .pl{color:var(--blue-500)}
+.persona.coral .pl{color:var(--coral-500)}
+.persona.green .pl{color:var(--green-700)}
+.persona.purple .pl{color:var(--purple-500)}
+.persona .pn{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--navy-900);line-height:1.15;letter-spacing:-.01em}
+
+/* TOOL CARD */
+.toolcard{background:#fff;border-radius:var(--r-md);padding:18px 18px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;min-height:0}
+.toolcard::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold-500)}
+.toolcard .tlogo{width:48px;height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.toolcard .tlogo.cgpt{background:#10A37F}
+.toolcard .tlogo.cl{background:#D97757}
+.toolcard .tlogo.gem{background:linear-gradient(135deg,#4285F4,#9B72CB,#D96570)}
+.toolcard .tlogo.ppx{background:#1F1F1F;color:#22D3EE}
+.toolcard .tlogo.nlm{background:#1A73E8}
+.toolcard .tlogo svg{width:26px;height:26px}
+.toolcard .ttag{font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-500)}
+.toolcard .tname{font-family:var(--serif);font-size:1.2rem;font-weight:700;color:var(--navy-900);line-height:1.15}
+.toolcard .tdesc{font-size:.78rem;color:var(--ink-600);line-height:1.45}
+.toolcard .tbest{font-family:var(--mono);font-size:.66rem;color:var(--ink-500);margin-top:auto;padding-top:8px;border-top:1px solid var(--cream-200);letter-spacing:.04em}
+.toolcard .tbest strong{color:var(--navy-900);font-weight:600}
+
+/* DECISION TREE */
+.dtree{display:flex;flex-direction:column;gap:10px;max-width:920px;margin:0 auto;width:100%}
+.drow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:14px 22px;background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06)}
+.drow .dq{font-family:var(--serif);font-size:1rem;color:var(--ink-700);font-style:italic}
+.drow .darrow{color:var(--gold-500);font-family:var(--mono);font-size:1.2rem;font-weight:700}
+.drow .dans{font-family:var(--mono);font-size:.85rem;font-weight:600;color:var(--navy-800);text-align:right;letter-spacing:.02em}
+.drow .dans strong{color:var(--gold-500);font-weight:700}
+
+/* STORY CARD */
+.story{background:#fff;border-radius:var(--r-md);padding:18px 20px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);display:flex;flex-direction:column;gap:8px;min-height:0}
+.story .savatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold-500),var(--gold-400));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:var(--navy-900);font-size:.95rem}
+.story .sname{font-family:var(--serif);font-size:1.08rem;font-weight:700;color:var(--navy-900)}
+.story .swhat{font-size:.84rem;color:var(--ink-600);line-height:1.5}
+.story .stools{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px;border-top:1px solid var(--cream-200)}
+.story .stool{font-family:var(--mono);font-size:.62rem;font-weight:600;color:var(--navy-800);background:var(--cream-100);padding:3px 8px;border-radius:4px;letter-spacing:.04em}
+.story .simpact{font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--gold-500);letter-spacing:.04em}
+
+/* TAKEAWAYS */
+.takeaways{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18px;align-content:start}
+.tk{background:#fff;border-radius:var(--r-md);padding:22px 24px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;justify-content:space-between}
+.tk::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold-500)}
+.tk .tknum{font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--gold-500);letter-spacing:.2em;text-transform:uppercase}
+.tk .tkbig{font-family:var(--serif);font-size:clamp(1.2rem,1.9vw,1.7rem);font-weight:700;color:var(--navy-900);line-height:1.2;letter-spacing:-.01em}
+.tk .tkbig em{color:var(--gold-500);font-style:italic}
+.tk .tkbig .hl{background:linear-gradient(180deg,transparent 60%,var(--gold-200) 60%);padding:0 3px}
+.tk .tknote{font-family:var(--mono);font-size:.74rem;color:var(--ink-500);letter-spacing:.04em}
+
+/* FORMULA */
+.formula{display:flex;align-items:center;justify-content:center;gap:clamp(.8rem,2vw,2rem);font-family:var(--serif);font-size:clamp(2.6rem,6vw,5rem);font-weight:800;color:var(--navy-900);letter-spacing:-.02em;line-height:1;flex-wrap:wrap}
+.formula .fpart{display:flex;flex-direction:column;align-items:center;gap:8px}
+.formula .ftag{font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--gold-500);letter-spacing:.22em;text-transform:uppercase}
+.formula .fop{color:var(--gold-500);font-weight:300}
+.formula-detail{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.fdet{background:#fff;border-radius:var(--r-md);padding:16px 18px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);display:flex;flex-direction:column;gap:8px}
+.fdet .ftit{font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--gold-500);letter-spacing:.16em;text-transform:uppercase}
+.fdet .ftxt{font-size:.84rem;color:var(--ink-600);line-height:1.45}
+.fdet .fex{font-family:var(--mono);font-size:.74rem;color:var(--navy-800);font-style:italic;padding-top:8px;border-top:1px dashed var(--cream-200);margin-top:auto}
+
+/* PILLARS */
+.pillars{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-content:start}
+.pillar{background:#fff;border-radius:var(--r-md);padding:18px 18px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden;min-height:0}
+.pillar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gold-500),var(--gold-300))}
+.pillar .pnum{font-family:var(--mono);font-size:.66rem;font-weight:700;color:var(--gold-500);letter-spacing:.18em;text-transform:uppercase}
+.pillar .pname{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--navy-900);letter-spacing:-.005em}
+.pillar .pdesc{font-size:.78rem;color:var(--ink-600);line-height:1.45}
+.pillar .pex{font-family:var(--mono);font-size:.7rem;color:var(--navy-800);font-style:italic;padding-top:8px;border-top:1px dashed var(--cream-200);margin-top:auto}
+
+/* BAD/GOOD */
+.split-bg{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-content:start}
+.bg-card{padding:22px 22px;background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-soft);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;border:1px solid rgba(10,37,64,.06)}
+.bg-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px}
+.bg-card.bad::before{background:var(--coral-500)}
+.bg-card.good::before{background:var(--green-500)}
+.bg-card .vtag{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.bg-card.bad .vtag{color:var(--coral-500)}
+.bg-card.good .vtag{color:var(--green-700)}
+.bg-card .pquote{font-family:var(--mono);font-size:.85rem;line-height:1.55;color:var(--ink-700);padding:14px 16px;background:var(--cream-100);border-radius:var(--r-sm);border-left:3px solid;flex:1}
+.bg-card.bad .pquote{border-left-color:var(--coral-500)}
+.bg-card.good .pquote{border-left-color:var(--green-500)}
+.bg-card .verdict{font-family:var(--serif);font-style:italic;font-size:.95rem;font-weight:500}
+.bg-card.bad .verdict{color:var(--coral-500)}
+.bg-card.good .verdict{color:var(--green-700)}
+
+/* PROMPT CARD */
+.prompt-card{background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);overflow:hidden;display:flex;flex-direction:column;min-height:0;position:relative}
+.prompt-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold-500)}
+.prompt-card.f::before{background:var(--green-500)}
+.prompt-card.t::before{background:var(--blue-500)}
+.prompt-card.m::before{background:var(--purple-500)}
+.prompt-card .pchead{padding:14px 18px 10px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--cream-200)}
+.prompt-card .pchead .ptitle{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--navy-900)}
+.prompt-card .pchead .ptype{font-family:var(--mono);font-size:.62rem;font-weight:700;color:var(--gold-500);letter-spacing:.14em;text-transform:uppercase}
+.prompt-card.f .pchead .ptype{color:var(--green-700)}
+.prompt-card.t .pchead .ptype{color:var(--blue-500)}
+.prompt-card.m .pchead .ptype{color:var(--purple-500)}
+.prompt-card .pcbody{padding:12px 16px;font-family:var(--mono);font-size:.74rem;line-height:1.6;background:var(--navy-900);color:var(--cream-100);flex:1}
+.prompt-card .pcbody .tag{color:var(--gold-300);font-weight:600}
+.prompt-card .pcbody .var{color:var(--coral-400)}
+.prompt-card .pcfoot{padding:10px 16px;font-family:var(--mono);font-size:.68rem;color:var(--ink-500);background:#fff;letter-spacing:.04em;border-top:1px solid var(--cream-200);display:flex;align-items:center;gap:6px}
+.prompt-card .pcfoot::before{content:"→";color:var(--gold-500)}
+
+/* MISTAKE */
+.mistake{background:#fff;border-radius:var(--r-md);padding:18px 20px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;min-height:0}
+.mistake::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--coral-500)}
+.mistake .mnum{font-family:var(--mono);font-size:.66rem;font-weight:700;color:var(--coral-500);letter-spacing:.18em;text-transform:uppercase}
+.mistake .mname{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--navy-900)}
+.mistake .mfix{font-size:.78rem;color:var(--ink-600);line-height:1.45}
+.mistake .mfix strong{color:var(--green-700);font-weight:600}
+
+/* TIERS */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:end;align-content:start}
+.tier{background:#fff;border-radius:var(--r-md);padding:20px 20px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.tier::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold-500)}
+.tier-1{min-height:62%}
+.tier-2{min-height:80%}
+.tier-3{min-height:100%;box-shadow:var(--shadow-deep)}
+.tier .tnum{font-family:var(--mono);font-size:.66rem;font-weight:700;color:var(--gold-500);letter-spacing:.18em;text-transform:uppercase}
+.tier .tname{font-family:var(--serif);font-size:1.2rem;font-weight:700;color:var(--navy-900)}
+.tier .tdesc{font-size:.85rem;color:var(--ink-600);line-height:1.5}
+.tier .ttool{font-family:var(--mono);font-size:.7rem;color:var(--ink-500);margin-top:auto;padding-top:10px;border-top:1px dashed var(--cream-200);letter-spacing:.04em}
+
+/* DPDP */
+.dpdp{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-content:start}
+.dp-card{background:#fff;border-radius:var(--r-md);padding:22px 22px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.dp-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px}
+.dp-card.bad::before{background:var(--coral-500)}
+.dp-card.good::before{background:var(--green-500)}
+.dp-card .dphd{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.dp-card.bad .dphd{color:var(--coral-500)}
+.dp-card.good .dphd{color:var(--green-700)}
+.dp-card .dpti{font-family:var(--serif);font-size:1.2rem;font-weight:700;color:var(--navy-900)}
+
+/* BEFORE / AFTER */
+.ba-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-content:start;align-items:stretch}
+.ba-cell{background:#fff;border-radius:var(--r-md);padding:22px 22px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.ba-cell::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--ink-300)}
+.ba-cell.win::before{background:var(--gold-500)}
+.ba-cell .balab{font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--ink-500);letter-spacing:.18em;text-transform:uppercase}
+.ba-cell.win .balab{color:var(--gold-500)}
+.ba-cell .balist{display:flex;flex-direction:column;gap:8px;list-style:none}
+.ba-cell .balist li{font-size:.86rem;color:var(--ink-700);padding-left:18px;position:relative;line-height:1.45}
+.ba-cell .balist li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink-300);position:absolute;left:0;top:.55em}
+.ba-cell.win .balist li::before{background:var(--gold-500)}
+.ba-arrow{font-family:var(--serif);font-size:3rem;font-weight:300;color:var(--gold-500);text-align:center;align-self:center}
+
+/* WRAP */
+.wrap-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-content:start;align-items:stretch}
+.wrap-l{display:flex;flex-direction:column;gap:18px;justify-content:center}
+.wrap-quote{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.4rem);font-style:italic;font-weight:600;color:var(--navy-900);line-height:1.25;letter-spacing:-.01em}
+.wrap-quote em{color:var(--gold-500)}
+.wrap-quote .hl{background:linear-gradient(180deg,transparent 60%,var(--gold-200) 60%);padding:0 4px}
+.wrap-tk-list{display:flex;flex-direction:column;gap:9px}
+.wrap-tk-list .wt{display:flex;gap:14px;align-items:flex-start;font-size:.95rem;color:var(--ink-700);font-family:var(--serif);line-height:1.4}
+.wrap-tk-list .wt .wtn{font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--gold-500);background:var(--cream-100);padding:3px 9px;border-radius:4px;letter-spacing:.05em;flex-shrink:0;margin-top:3px}
+.wrap-r{background:linear-gradient(135deg,var(--navy-900),var(--navy-800));border-radius:var(--r-lg);padding:30px 26px;color:var(--cream-50);display:flex;flex-direction:column;gap:14px;justify-content:center;position:relative;overflow:hidden}
+.wrap-r::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--gold-500),var(--gold-400))}
+.wrap-r .wrl{font-family:var(--mono);font-size:.74rem;font-weight:700;color:var(--gold-400);letter-spacing:.18em;text-transform:uppercase}
+.wrap-r .wrn{font-family:var(--serif);font-size:1.6rem;font-weight:700;color:var(--cream-50);line-height:1.2}
+.wrap-r .wrm{font-family:var(--mono);font-size:.84rem;color:var(--gold-200);letter-spacing:.04em;line-height:1.7;display:flex;flex-direction:column;gap:3px}
+.wrap-r .wrm .wrline{display:flex;align-items:center;gap:8px}
+.wrap-r .wrhw{margin-top:10px;padding-top:14px;border-top:1px solid rgba(201,169,97,.2);font-family:var(--mono);font-size:.72rem;color:var(--gold-400);letter-spacing:.16em;text-transform:uppercase}
+
+.def-split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-content:start}
+
+/* PRINCIPLES */
+.principles{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:14px;align-content:start}
+.princ{background:#fff;border-radius:var(--r-md);padding:18px 18px;box-shadow:var(--shadow-soft);border:1px solid rgba(10,37,64,.06);display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;min-height:0}
+.princ::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold-500)}
+.princ .prn{font-family:var(--serif);font-size:1.6rem;font-weight:800;color:var(--gold-500);line-height:1;letter-spacing:-.02em}
+.princ .prt{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--navy-900);line-height:1.2}
+.princ .prd{font-size:.78rem;color:var(--ink-600);line-height:1.4}
+
+@media(max-width:1024px){
+  .cols-3,.cols-4,.cols-5,.pillars,.flow-steps,.def-split,.split-bg,.cols-2,.roadmap,.wrap-grid,.tiers,.dpdp,.ba-grid,.statgrid,.why-grid,.sector-grid,.sector-stats,.sector-uses,.principles{grid-template-columns:1fr}
+  .roadmap::before{display:none}
+}
+</style>
+</head>
+<body>
+<div class="hud">
+  <div class="hud-progress"><div class="hud-progress-bar" id="progressBar"></div></div>
+  <div class="hud-counter"><strong id="curSlide">01</strong> / <span id="totSlide">32</span></div>
+</div>
+
+<main class="deck" id="deck">
+
+<!-- ============ SLIDE 1 — COVER ============ -->
+<section class="slide cover" id="s1">
+  <div class="cover-grid"></div>
+  <div class="cover-content">
+    <div class="cover-top">
+      <div class="cover-badge"><span class="dot"></span><span>Day 01 · 9:30 – 11:30</span></div>
+      <div class="cover-meta">09 May 2026<br/>Online Seminar · Day One</div>
+    </div>
+    <div>
+      <h1 class="cover-title">AI for Professionals<br/>& <em>Markets.</em></h1>
+      <p class="cover-sub">A practical, no-jargon journey into how Artificial Intelligence is reshaping Finance, Trading and Markets — and how you can use it from tomorrow.</p>
+    </div>
+    <div class="cover-bottom">
+      <div class="cover-presenter">
+        <div class="cover-presenter-avatar">AS</div>
+        <div class="cover-presenter-meta">
+          <div class="name">CA Abhinav Sharma <span class="li-icon" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.43zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></span></div>
+          <div class="title">9518587347 · fcaabhinavsharma@gmail.com</div>
+        </div>
+      </div>
+      <div class="cover-cta">Press → to start</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 2 — WHY YOU SHOULD LISTEN ============ -->
+<section class="slide" id="s2">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">00</span><span class="label">Before we begin · Why this matters to you</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Three rooms. Three problems. One answer.</div>
+      <h2 class="section">Why you should <em>actually</em> listen.</h2>
+      <p class="lead">You came here for different reasons. Whatever your reason — by the end of today, you'll see exactly how AI delivers what you're looking for.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card ca point">
+        <span class="wp">For the CA</span>
+        <h3 class="wn">Freedom from the manual grind.</h3>
+        <p class="wd">You didn't do CA <em>to type the same notice reply for the 200th time.</em></p>
+        <div class="wpoints">
+          <div class="wpt">Hours back from notice replies, audits, MIS</div>
+          <div class="wpt">Compliance research without 6 paid databases</div>
+          <div class="wpt">Same fee. 3× the clients served.</div>
+        </div>
+        <div class="wfoot">Outcome: more advisory, less drudgery</div>
+      </div>
+      <div class="why-card tr point">
+        <span class="wp">For the Trader</span>
+        <h3 class="wn">The data finds <em>you</em> — not the other way around.</h3>
+        <p class="wd">News, concalls, FII flows, RBI minutes — <em>filtered, summarised, delivered</em> before market opens.</p>
+        <div class="wpoints">
+          <div class="wpt">Scan 50 sources in 60 seconds</div>
+          <div class="wpt">Annual reports digested while you sleep</div>
+          <div class="wpt">Sentiment + flows + macro — at your desk</div>
+        </div>
+        <div class="wfoot">Outcome: information edge restored</div>
+      </div>
+      <div class="why-card bo point">
+        <span class="wp">For the Business Owner</span>
+        <h3 class="wn">Cut costs. <em>Compound margins.</em></h3>
+        <p class="wd">The work you outsourced for ₹50,000 — done in <em>30 minutes for ₹0.</em></p>
+        <div class="wpoints">
+          <div class="wpt">No more ₹40k designers, ₹50k consultants</div>
+          <div class="wpt">Customer mails, marketing, plans on tap</div>
+          <div class="wpt">Same team. 5–10× the output.</div>
+        </div>
+        <div class="wfoot">Outcome: lower cost, fatter margins</div>
+      </div>
+    </div>
+    <div class="why-banner point">
+      <div class="wbq">Today is not a class. It is the <em>shortest path</em> between your problem and AI's solution. Stay till the end — the prompts you'll get can be used <em>tomorrow morning</em>.</div>
+      <div class="wbtag">Promise · Day 01</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 3 — DAY 1 ROADMAP ============ -->
+<section class="slide" id="s3">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">01</span><span class="label">Today's Journey · 2 Sessions · 2 Hours</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">What you'll experience today</div>
+      <h2 class="section">Two sessions. <em>One transformation.</em></h2>
+    </div>
+    <div class="roadmap">
+      <div class="rmcard point">
+        <div class="rmdot"></div>
+        <div class="rmnum-tag">Session 01 · 9:30 – 10:30</div>
+        <div class="rmnum">01</div>
+        <h3 class="rmname">Introduction to AI for Professionals & Markets</h3>
+        <ul class="rmlist">
+          <li>What AI is — practical understanding</li>
+          <li>Traditional Tools vs AI</li>
+          <li>AI in Finance, Tax & Compliance</li>
+          <li>AI in Share Market & Trading</li>
+          <li>AI in Diamond & Metal Markets</li>
+          <li>Opportunities for CA / CS / CMA / IT / Owner</li>
+        </ul>
+      </div>
+      <div class="rmcard point">
+        <div class="rmdot"></div>
+        <div class="rmnum-tag">Session 02 · 10:30 – 11:30</div>
+        <div class="rmnum">02</div>
+        <h3 class="rmname">Prompt Engineering Made Simple</h3>
+        <ul class="rmlist">
+          <li>What prompt engineering really is</li>
+          <li>Why most people fail at AI output</li>
+          <li>The WHO + WHAT + HOW formula</li>
+          <li>9 ready-to-use prompts (Finance · Trading · Metals)</li>
+          <li>Common mistakes & how to avoid them</li>
+          <li>Build your own prompt library</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 4 — S1 DIVIDER ============ -->
+<section class="slide divider" id="s4">
+  <div class="divider-num">01</div>
+  <div class="divider-content">
+    <div class="divider-eyebrow">Session One · 60 minutes</div>
+    <h1 class="divider-title">The AI <em>Foundation</em>.</h1>
+    <p class="divider-sub">Demystify it. Then weaponise it.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 5 — WHAT IS AI ============ -->
+<section class="slide" id="s5">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">01.1</span><span class="label">The Foundation · What it is</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Defined simply</div>
+      <h2 class="section">AI is software that <span class="hl">learns patterns</span> instead of following rules.</h2>
+    </div>
+    <div class="def-split">
+      <div class="card point">
+        <div class="card-top"></div>
+        <span class="pill outline">The old way</span>
+        <h3 class="title">Traditional Software</h3>
+        <p class="card-body">A programmer writes every rule by hand. The software does exactly what it was told — nothing more, nothing less.</p>
+        <div class="card-foot">Rules in. Predictable out.</div>
+      </div>
+      <div class="card point">
+        <div class="card-top"></div>
+        <span class="pill gold">The new way</span>
+        <h3 class="title">Artificial Intelligence</h3>
+        <p class="card-body">You feed it billions of examples. It finds invisible patterns. It generates an answer for situations it has never seen before.</p>
+        <div class="card-foot">Examples in. Judgment out.</div>
+      </div>
+    </div>
+    <div class="insight point">Like a junior associate who's read the entire internet — fast, eager, but needs supervision.</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 6 — HOW AI WORKS ============ -->
+<section class="slide" id="s6">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">01.2</span><span class="label">The Foundation · How it works</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Under the hood — simplified</div>
+      <h2 class="section">Three steps. <em>That's it.</em></h2>
+    </div>
+    <div class="flow-steps">
+      <div class="fstep point">
+        <div class="fnum">Step 01</div>
+        <div class="ficon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+        <h3 class="title">Data</h3>
+        <div class="fdesc">Feed it billions of examples — text, images, code, conversations.</div>
+      </div>
+      <div class="flow-arrow point">→</div>
+      <div class="fstep point">
+        <div class="fnum">Step 02</div>
+        <div class="ficon"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><circle cx="12" cy="12" r="2.5"/><path d="M8 6h2M14 6h2M8 18h2M14 18h2M6 8v2M6 14v2M18 8v2M18 14v2"/></svg></div>
+        <h3 class="title">Pattern</h3>
+        <div class="fdesc">It finds invisible relationships humans would never spot.</div>
+      </div>
+      <div class="flow-arrow point">→</div>
+      <div class="fstep point">
+        <div class="fnum">Step 03</div>
+        <div class="ficon"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3 class="title">Predict</h3>
+        <div class="fdesc">It generates the most likely answer for your situation.</div>
+      </div>
+    </div>
+    <div class="insight">No magic. Just probability — at industrial scale.</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 7 — AI IN EVERYDAY LIFE ============ -->
+<section class="slide" id="s7">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">01.3</span><span class="label">The Foundation · Already with us</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">You're already using it</div>
+      <h2 class="section">Eight places AI <em>lives</em> in your day.</h2>
+    </div>
+    <div class="cols-4 rows-2" style="grid-template-rows:1fr 1fr">
+      <div class="iconcard point"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h2"/></svg></div><h4>UPI Fraud Check</h4><p>Every transaction scored for fraud risk in milliseconds.</p></div>
+      <div class="iconcard point"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg></div><h4>Netflix Picks</h4><p>"You'll love this" — a model studying your watch history.</p></div>
+      <div class="iconcard point"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h4>Maps ETA</h4><p>Live traffic prediction across millions of cars.</p></div>
+      <div class="iconcard point"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg></div><h4>Gmail Smart Reply</h4><p>Three suggested responses, generated for your context.</p></div>
+      <div class="iconcard point"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V6l12-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h4>Spotify Discover</h4><p>Weekly mix tuned by a model that knows your ears.</p></div>
+      <div class="iconcard point"><div class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 12a7 7 0 0 0 14 0M12 19v3"/></svg></div><h4>Voice Assistants</h4><p>Alexa, Siri, OK Google — every word transcribed by AI.</p></div>
+      <div class="iconcard point"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-7"/><path d="M14 9h6v6"/></svg></div><h4>Autocomplete</h4><p>Every search bar predicts your next word.</p></div>
+      <div class="iconcard point"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div><h4>Insta Filters</h4><p>Real-time face mapping — deep learning on your phone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 8 — STATS ============ -->
+<section class="slide" id="s8">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">01.4</span><span class="label">The Foundation · The numbers</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Why AI matters — right now</div>
+      <h2 class="section">This is <span class="hl">already happening.</span> Quietly. At scale.</h2>
+    </div>
+    <div class="statgrid">
+      <div class="stat point"><div class="snum">$97B</div><div class="slab">Financial-services AI spend by 2027</div></div>
+      <div class="stat point"><div class="snum">70%</div><div class="slab">Banking executives piloting AI today</div></div>
+      <div class="stat point"><div class="snum">46%</div><div class="slab">Productivity gain in Indian banking by 2030 (EY)</div></div>
+      <div class="stat point"><div class="snum">₹438B</div><div class="slab">GenAI contribution to India GDP by FY30 (RBI)</div></div>
+    </div>
+    <div class="statgrid">
+      <div class="stat point"><div class="snum">2-3 hrs</div><div class="slab">Saved daily on repetitive professional tasks</div></div>
+      <div class="stat point"><div class="snum">90%</div><div class="slab">Faster document processing with AI</div></div>
+      <div class="stat point"><div class="snum">74%</div><div class="slab">Indian financial firms running GenAI pilots</div></div>
+      <div class="stat point"><div class="snum">5 min</div><div class="slab">Loan approvals at ICICI using AI</div></div>
+    </div>
+    <div class="insight point">SBI · HDFC · ICICI · Axis — they've all crossed the line. So have the Big 4. The question is no longer <strong>if</strong>, it's <strong>how soon for you.</strong></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 9 — FINANCE / TAX / COMPLIANCE ============ -->
+<section class="slide" id="s9">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">01.5</span><span class="label">Sector 01 · Finance, Tax & Compliance</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Sector 01 of 03</div>
+      <h2 class="section">AI in Finance, Tax & <em>Compliance</em>.</h2>
+    </div>
+    <div class="sector-grid">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="sector-hero f point">
+          <span class="secp">Where AI shines</span>
+          <h3 class="secn">From notice-replies to ratio-decks — the manual work disappears.</h3>
+          <p class="seci">Big 4 firms are already running this stack. The mid-tier and individual practice are next.</p>
+        </div>
+        <div class="sector-stats">
+          <div class="sector-stat point"><div class="ssnum" style="color:var(--green-700)">90%</div><div class="sslab">Time saved on document review</div></div>
+          <div class="sector-stat point"><div class="ssnum" style="color:var(--green-700)">60%</div><div class="sslab">Less compliance research time</div></div>
+          <div class="sector-stat point"><div class="ssnum" style="color:var(--green-700)">100+</div><div class="sslab">Pages reviewed in minutes</div></div>
+        </div>
+        <div class="sector-uses">
+          <div class="uc point"><div class="ucn">📑 GST / IT Notice Reply</div><div class="ucd">Paste notice, get a draft with sections + case-law.</div></div>
+          <div class="uc point"><div class="ucn">🧾 Bank Statement Analysis</div><div class="ucd">Income, suspicious entries, savings rate — auto.</div></div>
+          <div class="uc point"><div class="ucn">📋 Audit Checklists</div><div class="ucd">Sector-specific audit programs in 2 minutes.</div></div>
+          <div class="uc point"><div class="ucn">⚖️ Tax Position Memo</div><div class="ucd">TDS / 44AD / capital gains opinion drafts.</div></div>
+          <div class="uc point"><div class="ucn">📊 Ratio Analysis</div><div class="ucd">Upload P&L + BS — 25 ratios with commentary.</div></div>
+          <div class="uc point"><div class="ucn">📨 Client Communication</div><div class="ucd">Reminders, fee notes, intimations in your tone.</div></div>
+        </div>
+      </div>
+      <div class="sector-prompt point">
+        <div class="sphd"><div class="sptt">GST Notice Reply</div><div class="sptg">Copy · Paste · Run</div></div>
+<pre class="spbd"><span class="tag">[Role]</span> You are a senior CA with 20 years of GST
+litigation experience.
+
+<span class="tag">[Task]</span> I will paste a GST Section <span class="var">{73 / 74}</span> notice
+below. Draft a professional reply addressed to
+the proper officer.
+
+<span class="tag">[Cover]</span>
+1. Issue identified by department
+2. Our legal position with section + case law
+3. A draft reply (formal, respectful tone)
+4. List of attachments
+
+<span class="tag">[Format]</span> Indian English. Polite but firm.
+Mark unknown facts as [info awaited].
+
+NOTICE TEXT:
+[PASTE FULL NOTICE HERE]</pre>
+        <div class="pcfoot" style="background:var(--cream-50);color:var(--ink-500)">→ Use with Claude (best for long notices)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 10 — SHARE MARKET / TRADING ============ -->
+<section class="slide" id="s10">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">01.6</span><span class="label">Sector 02 · Share Market & Trading</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Sector 02 of 03</div>
+      <h2 class="section">AI in Share Market & <em>Trading</em>.</h2>
+    </div>
+    <div class="sector-grid">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="sector-hero t point">
+          <span class="secp">Where AI shines</span>
+          <h3 class="secn">From 50 news headlines to a 1-page brief — before your second cup of chai.</h3>
+          <p class="seci">Hedge funds and prop desks already run AI in research. Retail finally has the same access.</p>
+        </div>
+        <div class="sector-stats">
+          <div class="sector-stat point"><div class="ssnum" style="color:var(--blue-500)">80%</div><div class="sslab">US equity volume is AI / algo driven</div></div>
+          <div class="sector-stat point"><div class="ssnum" style="color:var(--blue-500)">$19B</div><div class="sslab">AI in trading market by 2027</div></div>
+          <div class="sector-stat point"><div class="ssnum" style="color:var(--blue-500)">27%</div><div class="sslab">Intraday profit lift — Goldman Sachs</div></div>
+        </div>
+        <div class="sector-uses">
+          <div class="uc point"><div class="ucn">📰 News Sentiment Scan</div><div class="ucd">50 articles → 1-page pre-market brief.</div></div>
+          <div class="uc point"><div class="ucn">📊 Earnings Call Analysis</div><div class="ucd">Tone, guidance, red-flags from concall.</div></div>
+          <div class="uc point"><div class="ucn">🔍 Annual Report Deep-dive</div><div class="ucd">200-page AR → 2-page summary.</div></div>
+          <div class="uc point"><div class="ucn">🏢 Sector Comparison</div><div class="ucd">Compare 5 cement / IT / pharma firms instantly.</div></div>
+          <div class="uc point"><div class="ucn">💡 Idea Generation</div><div class="ucd">Research starting points (not tips).</div></div>
+          <div class="uc point"><div class="ucn">📉 Portfolio Review</div><div class="ucd">Diversification, sector tilt, concentration.</div></div>
+        </div>
+      </div>
+      <div class="sector-prompt point">
+        <div class="sphd"><div class="sptt">Earnings Call Summary</div><div class="sptg">Pre-market</div></div>
+<pre class="spbd"><span class="tag">[Role]</span> Buy-side equity analyst, 15 years
+experience covering Indian markets.
+
+<span class="tag">[Task]</span> I will paste the earnings concall
+transcript of <span class="var">{TICKER}</span> for Q<span class="var">{X}</span> FY<span class="var">{Y}</span>.
+
+<span class="tag">[Extract]</span>
+1. Revenue & PAT — YoY and vs consensus
+2. Mgmt guidance for next 2 quarters
+3. Top 3 positive surprises + Top 3 red flags
+4. Tone analysis (confident / defensive)
+5. One-line investor view
+
+<span class="tag">[Format]</span> Tables where useful. Objective.
+Personal study only — NOT a recommendation.
+
+[PASTE TRANSCRIPT HERE]</pre>
+        <div class="pcfoot" style="background:var(--cream-50);color:var(--ink-500)">→ Use with Claude (handles 100+ pages)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 11 — DIAMOND / METAL MARKETS ============ -->
+<section class="slide" id="s11">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">01.7</span><span class="label">Sector 03 · Diamond & Metal Markets</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Sector 03 of 03</div>
+      <h2 class="section">AI in Diamond & <em>Metal Markets</em>.</h2>
+    </div>
+    <div class="sector-grid">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="sector-hero m point">
+          <span class="secp">Where AI shines</span>
+          <h3 class="secn">From LME prints to grading reports — global signal, on your screen.</h3>
+          <p class="seci">GIA, Sarine, De Beers, LME — the big players are already AI-first. The supply-chain follows.</p>
+        </div>
+        <div class="sector-stats">
+          <div class="sector-stat point"><div class="ssnum" style="color:var(--purple-500)">$1.6B</div><div class="sslab">AI in commodity trading by 2028</div></div>
+          <div class="sector-stat point"><div class="ssnum" style="color:var(--purple-500)">35%</div><div class="sslab">Better price-forecast accuracy with AI</div></div>
+          <div class="sector-stat point"><div class="ssnum" style="color:var(--purple-500)">GIA</div><div class="sslab">Diamond grading at scale (Sarine, AGS)</div></div>
+        </div>
+        <div class="sector-uses">
+          <div class="uc point"><div class="ucn">💎 Diamond Price Tracking</div><div class="ucd">Daily Rapaport-style movement, by carat / colour.</div></div>
+          <div class="uc point"><div class="ucn">🥇 Gold / Silver Macro Read</div><div class="ucd">Fed, DXY, yields → directional bias for the week.</div></div>
+          <div class="uc point"><div class="ucn">⚙️ LME / MCX Insights</div><div class="ucd">Copper, aluminium, zinc — daily news consolidated.</div></div>
+          <div class="uc point"><div class="ucn">📦 Inventory Costing</div><div class="ucd">Auto-revalue stock at FIFO / weighted-avg.</div></div>
+          <div class="uc point"><div class="ucn">📃 Hedge Decisions</div><div class="ucd">Hedging-policy memo for board approval.</div></div>
+          <div class="uc point"><div class="ucn">🌐 Global News Filter</div><div class="ucd">"Anything moving copper today?" — 10 bullets.</div></div>
+        </div>
+      </div>
+      <div class="sector-prompt point">
+        <div class="sphd"><div class="sptt">Daily Metals Briefing</div><div class="sptg">Pre-market</div></div>
+<pre class="spbd"><span class="tag">[Role]</span> Senior commodities analyst tracking
+LME and MCX.
+
+<span class="tag">[Task]</span> Prepare today's metals briefing
+covering Gold, Silver, Copper, Aluminium.
+
+<span class="tag">[Cover]</span>
+1. Spot price + 1d & 1w % change (table)
+2. Top 3 drivers of today's move
+   (macro / supply / demand)
+3. Key data releases in next 48 hrs
+4. Short-term bias: bullish / bearish /
+   range — with reasoning
+
+<span class="tag">[Format]</span> 1-page executive briefing.
+End with one disclaimer line.</pre>
+        <div class="pcfoot" style="background:var(--cream-50);color:var(--ink-500)">→ Use with Perplexity (live web data)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 12 — PROFESSION IS CHANGING ============ -->
+<section class="slide" id="s12">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">01.8</span><span class="label">The Foundation · The shift</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Yesterday vs Today</div>
+      <h2 class="section">Your role is <em>shifting.</em></h2>
+    </div>
+    <div class="ba-grid">
+      <div class="ba-cell point">
+        <div class="balab">Yesterday</div>
+        <h3 class="title" style="color:var(--ink-600)">Producer</h3>
+        <ul class="balist">
+          <li>3 days to research a tax position</li>
+          <li>Articles drafting, partner re-doing</li>
+          <li>1 hour to write a polite client mail</li>
+          <li>Manual ratio analysis from financials</li>
+          <li>Audit programs reused, rarely tailored</li>
+          <li>Junior staff = bottleneck for output</li>
+        </ul>
+      </div>
+      <div class="ba-arrow point">→</div>
+      <div class="ba-cell win point">
+        <div class="balab">Today</div>
+        <h3 class="title" style="color:var(--gold-500)">Reviewer & Advisor</h3>
+        <ul class="balist">
+          <li>30 minutes — with citations & options</li>
+          <li>AI drafts, you review & sign</li>
+          <li>5 minutes — in your tone</li>
+          <li>Upload PDF → instant ratio table</li>
+          <li>Sector-specific program in 2 minutes</li>
+          <li>Senior judgment scales — AI grinds</li>
+        </ul>
+      </div>
+    </div>
+    <div class="quote point" style="margin-top:6px">The question is not <em>if</em> your profession is changing. The question is — are you ready <em>when</em> it changes?</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 13 — OPPORTUNITIES ============ -->
+<section class="slide" id="s13">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">01.9</span><span class="label">The Foundation · For you specifically</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Five rooms in this seminar</div>
+      <h2 class="section">What AI <em>unlocks</em> for you.</h2>
+    </div>
+    <div class="cols-5">
+      <div class="persona point">
+        <span class="pl">For the CA</span>
+        <h3 class="pn">Tax & Audit on steroids</h3>
+        <ul class="bullet-list">
+          <li>Notice replies in 8 min</li>
+          <li>Audit checklists on demand</li>
+          <li>Deep tax research</li>
+          <li>MIS drafted while you sip chai</li>
+        </ul>
+      </div>
+      <div class="persona purple point">
+        <span class="pl">For the CS</span>
+        <h3 class="pn">Compliance auto-pilot</h3>
+        <ul class="bullet-list purple">
+          <li>Board minutes drafts</li>
+          <li>MGT / AOC filings</li>
+          <li>Policy reviews</li>
+          <li>ROC compliance digests</li>
+        </ul>
+      </div>
+      <div class="persona cyan point">
+        <span class="pl">For the CMA</span>
+        <h3 class="pn">Costing intelligence</h3>
+        <ul class="bullet-list navy">
+          <li>Variance analysis</li>
+          <li>Product profitability</li>
+          <li>BoM scrutiny</li>
+          <li>Costing memos</li>
+        </ul>
+      </div>
+      <div class="persona coral point">
+        <span class="pl">For the IT pro</span>
+        <h3 class="pn">10× developer</h3>
+        <ul class="bullet-list coral">
+          <li>AI writes & debugs code</li>
+          <li>Build tools without typing</li>
+          <li>Even non-coders ship apps</li>
+          <li>Internal automations</li>
+        </ul>
+      </div>
+      <div class="persona green point">
+        <span class="pl">For the Owner</span>
+        <h3 class="pn">CXO in your pocket</h3>
+        <ul class="bullet-list green">
+          <li>Strategy & pricing notes</li>
+          <li>Market research</li>
+          <li>Hiring JDs, JD reviews</li>
+          <li>Investor updates</li>
+        </ul>
+      </div>
+    </div>
+    <div class="insight point">Same 24 hours. Same team. <strong>3–5× output.</strong> More clients served. Better advisory. Higher realisation per hour.</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 14 — TOOLS ============ -->
+<section class="slide" id="s14">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">01.10</span><span class="label">The Foundation · Your toolkit</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Meet the five</div>
+      <h2 class="section">Your AI toolkit for the <em>next two days.</em></h2>
+    </div>
+    <div class="cols-5">
+      <div class="toolcard point">
+        <div class="tlogo cgpt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.28 9.82a5.95 5.95 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.99 5.99 0 0 0-3.99 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.06 6.06 0 0 0 6.52 2.9 6 6 0 0 0 4.52 2.02 6.06 6.06 0 0 0 5.78-4.2 5.99 5.99 0 0 0 3.99-2.9 6.06 6.06 0 0 0-.77-7.09Zm-9.06 12.65a4.49 4.49 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.78.78 0 0 0 .39-.68v-6.74L17.7 12.4a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.51 4.43Zm-9.66-4.13a4.48 4.48 0 0 1-.54-3.02l.14.08 4.78 2.76a.78.78 0 0 0 .79 0L14.6 14.8v2.27a.08.08 0 0 1-.03.06l-4.83 2.79a4.5 4.5 0 0 1-6.18-1.6Zm-1.2-9.64a4.49 4.49 0 0 1 2.35-1.97v5.69a.78.78 0 0 0 .39.68l5.81 3.36-2.05 1.18a.07.07 0 0 1-.07 0L4.96 14.8a4.5 4.5 0 0 1-1.6-6.1Zm16.6 3.86-5.82-3.36 2.05-1.18a.07.07 0 0 1 .07 0l4.83 2.79a4.5 4.5 0 0 1-.68 8.1V13.2a.78.78 0 0 0-.45-.65Zm2.04-3.07-.14-.08-4.78-2.76a.78.78 0 0 0-.79 0L9.4 9.2V6.93a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66Zm-12.6 4.21-2.05-1.18a.07.07 0 0 1-.04-.06V6.88a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.78.78 0 0 0-.39.68Zm1.11-2.4 2.59-1.5 2.59 1.5v2.99l-2.59 1.5-2.59-1.5Z"/></svg></div>
+        <span class="ttag">Workhorse</span>
+        <h3 class="tname">ChatGPT</h3>
+        <p class="tdesc">The Swiss army knife. Fast, conversational, broad. Best for everyday writing and brainstorming.</p>
+        <div class="tbest"><strong>Use when:</strong> need a draft now</div>
+      </div>
+      <div class="toolcard point">
+        <div class="tlogo cl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 16.5 9 6h2l4.5 10.5h-2.1l-1.05-2.55H7.65L6.6 16.5H4.5Zm3.75-4.2h3.5L10 7.95 8.25 12.3Zm10.5 4.2v-9h2.1v9h-2.1Z"/></svg></div>
+        <span class="ttag">Deep thinker</span>
+        <h3 class="tname">Claude</h3>
+        <p class="tdesc">Long context, careful reasoning, nuance. Reads 100-page documents and remembers every line.</p>
+        <div class="tbest"><strong>Use when:</strong> docs are long, stakes high</div>
+      </div>
+      <div class="toolcard point">
+        <div class="tlogo gem"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0 9.6 9.6 0 12l9.6 2.4L12 24l2.4-9.6L24 12l-9.6-2.4Z"/></svg></div>
+        <span class="ttag">Google native</span>
+        <h3 class="tname">Gemini</h3>
+        <p class="tdesc">Lives inside Google Workspace. Drafts in Gmail, summarises Docs, runs in Sheets.</p>
+        <div class="tbest"><strong>Use when:</strong> you live in Workspace</div>
+      </div>
+      <div class="toolcard point">
+        <div class="tlogo ppx"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 7v10l9 5 9-5V7Zm0 2.3 6.5 3.6v8.2L12 19.7 5.5 16.1V7.9Zm-4 5.2v5l4 2.2 4-2.2v-5l-4-2.2Z"/></svg></div>
+        <span class="ttag">Researcher</span>
+        <h3 class="tname">Perplexity</h3>
+        <p class="tdesc">Live web search with citations. Answers based on what's true today, with sources you can verify.</p>
+        <div class="tbest"><strong>Use when:</strong> facts must be current</div>
+      </div>
+      <div class="toolcard point">
+        <div class="tlogo nlm"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm2 4h10v2H7Zm0 4h10v2H7Zm0 4h7v2H7Z"/></svg></div>
+        <span class="ttag">Knowledge base</span>
+        <h3 class="tname">NotebookLM</h3>
+        <p class="tdesc">Upload your PDFs, circulars, manuals. Ask anything. Cited answers from <em>your own</em> documents.</p>
+        <div class="tbest"><strong>Use when:</strong> answer is in your files</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 15 — DECISION MATRIX ============ -->
+<section class="slide" id="s15">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">01.11</span><span class="label">The Foundation · Pick the right tool</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Decision matrix</div>
+      <h2 class="section">Stop guessing. <em>Use this.</em></h2>
+    </div>
+    <div class="dtree">
+      <div class="drow point"><div class="dq">Need a quick draft right now?</div><div class="darrow">→</div><div class="dans">Use <strong>ChatGPT</strong></div></div>
+      <div class="drow point"><div class="dq">Analysing a document over 50 pages?</div><div class="darrow">→</div><div class="dans">Use <strong>Claude</strong></div></div>
+      <div class="drow point"><div class="dq">Need facts that must be current?</div><div class="darrow">→</div><div class="dans">Use <strong>Perplexity</strong></div></div>
+      <div class="drow point"><div class="dq">Building a knowledge base from your own PDFs?</div><div class="darrow">→</div><div class="dans">Use <strong>NotebookLM</strong></div></div>
+      <div class="drow point"><div class="dq">Already living inside Gmail / Docs / Sheets?</div><div class="darrow">→</div><div class="dans">Use <strong>Gemini</strong></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 16 — REAL STORIES ============ -->
+<section class="slide" id="s16">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">01.12</span><span class="label">Proof from non-coders</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">If they did it, you can</div>
+      <h2 class="section">Non-coders building <span class="hl">real businesses</span> with AI.</h2>
+    </div>
+    <div class="cols-3 rows-2" style="grid-template-rows:1fr 1fr">
+      <div class="story point">
+        <div class="savatar">PL</div>
+        <h4 class="sname">Pieter Levels</h4>
+        <p class="swhat">Solo founder. Built Photo AI and several other products without a team.</p>
+        <div class="simpact">→ ~$2M ARR · zero employees</div>
+        <div class="stools"><span class="stool">ChatGPT</span><span class="stool">Replit</span><span class="stool">Stripe</span></div>
+      </div>
+      <div class="story point">
+        <div class="savatar">RB</div>
+        <h4 class="sname">Riley Brown</h4>
+        <p class="swhat">No traditional coding background. Vibe-codes apps with AI as a partner.</p>
+        <div class="simpact">→ 100k+ followers, teaches the craft</div>
+        <div class="stools"><span class="stool">Claude</span><span class="stool">Cursor</span><span class="stool">Lovable</span></div>
+      </div>
+      <div class="story point">
+        <div class="savatar">IH</div>
+        <h4 class="sname">Indian Indie Hacker</h4>
+        <p class="swhat">Built a GST reminder + invoicing SaaS solo. Validates with AI, ships with AI-pair-programming.</p>
+        <div class="simpact">→ 500+ paying small businesses</div>
+        <div class="stools"><span class="stool">ChatGPT</span><span class="stool">Lovable</span><span class="stool">Razorpay</span></div>
+      </div>
+      <div class="story point">
+        <div class="savatar">LC</div>
+        <h4 class="sname">Local CA, Pune</h4>
+        <p class="swhat">Built a Custom GPT trained on his standard notice replies. New notices drafted in minutes.</p>
+        <div class="simpact">→ Response time ↓ 70%</div>
+        <div class="stools"><span class="stool">ChatGPT</span><span class="stool">Custom GPT</span><span class="stool">NotebookLM</span></div>
+      </div>
+      <div class="story point">
+        <div class="savatar">RT</div>
+        <h4 class="sname">Retail Trader</h4>
+        <p class="swhat">Pre-market routine: news scan + concall summary + sentiment check — all via Perplexity & Claude.</p>
+        <div class="simpact">→ 3 hrs/day → 30 min</div>
+        <div class="stools"><span class="stool">Perplexity</span><span class="stool">Claude</span><span class="stool">ChatGPT</span></div>
+      </div>
+      <div class="story point">
+        <div class="savatar">DT</div>
+        <h4 class="sname">Diamond Trader, Surat</h4>
+        <p class="swhat">Auto-generates inventory revaluation memos and Rapaport-style price summaries every Monday.</p>
+        <div class="simpact">→ 1 person doing the work of 3</div>
+        <div class="stools"><span class="stool">Claude</span><span class="stool">ChatGPT</span><span class="stool">Excel</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 17 — S1 TAKEAWAYS ============ -->
+<section class="slide" id="s17">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">01·R</span><span class="label">Session 1 · Recap</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Session 1 · Takeaways</div>
+      <h2 class="section">What you carry into <em>session two.</em></h2>
+    </div>
+    <div class="takeaways">
+      <div class="tk point"><div class="tknum">Takeaway 01</div><div class="tkbig">AI is a <em>pattern machine</em> — not magic, not a threat.</div><div class="tknote">Probability at industrial scale</div></div>
+      <div class="tk point"><div class="tknum">Takeaway 02</div><div class="tkbig">Five tools cover <span class="hl">95%</span> of what you'll ever need.</div><div class="tknote">ChatGPT · Claude · Gemini · Perplexity · NotebookLM</div></div>
+      <div class="tk point"><div class="tknum">Takeaway 03</div><div class="tkbig">Every market — <em>finance, equity, metals</em> — already has its AI playbook.</div><div class="tknote">You just need to plug in</div></div>
+      <div class="tk point"><div class="tknum">Takeaway 04</div><div class="tkbig">Your edge = <em>judgment + AI</em>, not AI alone.</div><div class="tknote">AI is your intern — you remain the partner</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 18 — S2 DIVIDER ============ -->
+<section class="slide divider" id="s18">
+  <div class="divider-num">02</div>
+  <div class="divider-content">
+    <div class="divider-eyebrow">Session Two · 60 minutes</div>
+    <h1 class="divider-title"><em>Prompt</em> Engineering.</h1>
+    <p class="divider-sub">The single skill that decides whether AI gives you garbage or gold.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 19 — WHAT IS PROMPT ENG ============ -->
+<section class="slide" id="s19">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">02.1</span><span class="label">Prompt Engineering · Definition</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Defined simply</div>
+      <h2 class="section">Prompt engineering is asking AI <span class="hl">exactly what you want.</span></h2>
+    </div>
+    <div class="def-split">
+      <div class="card point">
+        <div class="card-top"></div>
+        <span class="pill outline">The reality</span>
+        <h3 class="title">Same AI. Different prompts.</h3>
+        <p class="card-body">The model on your screen is the <strong>same one</strong> Fortune 500s use. The only thing separating their output from yours is <strong>how you ask</strong>.</p>
+      </div>
+      <div class="card point">
+        <div class="card-top"></div>
+        <span class="pill gold">The mental model</span>
+        <h3 class="title">If AI is your intern...</h3>
+        <p class="card-body">Then the prompt is your <strong>brief</strong>. Vague brief, vague work. Clear brief — work that ships.</p>
+      </div>
+    </div>
+    <div class="insight point">Bad prompt → mediocre output → "AI is overrated." Good prompt → professional output → "How did I live without this?"</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 20 — BAD vs GOOD ============ -->
+<section class="slide" id="s20">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">02.2</span><span class="label">Prompt Engineering · The gap</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Same task. Two prompts.</div>
+      <h2 class="section">Watch <em>the gap.</em></h2>
+    </div>
+    <div class="split-bg">
+      <div class="bg-card bad point">
+        <span class="vtag">✕ &nbsp; The bad ask</span>
+        <div class="pquote">"write reply to GST notice for short payment"</div>
+        <div class="verdict">Generic. No facts. No section. No length. → Unusable, you'll rewrite it.</div>
+      </div>
+      <div class="bg-card good point">
+        <span class="vtag">✓ &nbsp; The professional ask</span>
+        <div class="pquote">"You are a senior CA practising GST litigation. Draft a reply to a Section 73 notice for alleged short payment of ₹4.2L in FY23-24. Our position: ITC correctly availed under Sec 16(2). Format: formal letter, citations, max 1 page, attachments listed."</div>
+        <div class="verdict">Specific. Role. Facts. Format. → Ready to sign in one shot.</div>
+      </div>
+    </div>
+    <div class="insight point" style="margin-top:6px">Same AI. Different prompt. <strong>10× output.</strong></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 21 — WHO + WHAT + HOW ============ -->
+<section class="slide" id="s21">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">02.3</span><span class="label">Prompt Engineering · The formula</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">The 3-part formula</div>
+      <h2 class="section">Fixes <span class="hl">80%</span> of bad prompts.</h2>
+    </div>
+    <div class="formula">
+      <div class="fpart"><span class="ftag">Who</span><span>WHO</span></div>
+      <div class="fop">+</div>
+      <div class="fpart"><span class="ftag">What</span><span>WHAT</span></div>
+      <div class="fop">+</div>
+      <div class="fpart"><span class="ftag">How</span><span>HOW</span></div>
+    </div>
+    <div class="formula-detail">
+      <div class="fdet point"><div class="ftit">Who · The Role</div><div class="ftxt">Tell AI who it is. The role sets vocabulary, depth, and judgment.</div><div class="fex">"You are a senior CA specialising in GST litigation..."</div></div>
+      <div class="fdet point"><div class="ftit">What · The Task</div><div class="ftxt">Tell AI exactly what to produce. One clear deliverable.</div><div class="fex">"Draft a reply to this Section 73 notice..."</div></div>
+      <div class="fdet point"><div class="ftit">How · The Format</div><div class="ftxt">Tone, length, structure, constraints. The packaging matters.</div><div class="fex">"Formal, 1 page, sections cited, attach-list."</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 22 — 5 PILLARS ============ -->
+<section class="slide" id="s22">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">02.4</span><span class="label">Prompt Engineering · Pro framework</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">For serious work — upgrade</div>
+      <h2 class="section">The <em>5-pillar</em> framework.</h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar point"><div class="pnum">Pillar 01</div><div class="pname">Role</div><div class="pdesc">Who is the AI playing? Title, seniority, firm, perspective.</div><div class="pex">"You are an internal auditor with 15 yrs in manufacturing..."</div></div>
+      <div class="pillar point"><div class="pnum">Pillar 02</div><div class="pname">Task</div><div class="pdesc">One specific deliverable. No "and also...".</div><div class="pex">"Draft 5 audit observations for the cash cycle."</div></div>
+      <div class="pillar point"><div class="pnum">Pillar 03</div><div class="pname">Context</div><div class="pdesc">Background that changes the answer. Industry, history, stakes.</div><div class="pex">"Listed FMCG, ₹2,000Cr, prior year qualified opinion."</div></div>
+      <div class="pillar point"><div class="pnum">Pillar 04</div><div class="pname">Format</div><div class="pdesc">Structure of the output. Bullets, table, memo, code.</div><div class="pex">"Markdown table: Observation / Risk / Recommendation."</div></div>
+      <div class="pillar point"><div class="pnum">Pillar 05</div><div class="pname">Constraints</div><div class="pdesc">Length, tone, what to avoid, when to ask back.</div><div class="pex">"Max 300 words. Ask 3 questions before drafting."</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 23 — PROMPTS · FINANCE ============ -->
+<section class="slide" id="s23">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">02.5</span><span class="label">Prompt Library · Finance, Tax & Compliance</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Ready-to-use · Finance / Tax / Compliance</div>
+      <h2 class="section">Three prompts. <em>Steal them.</em></h2>
+    </div>
+    <div class="cols-3">
+      <div class="prompt-card f point">
+        <div class="pchead"><div class="ptitle">Section 143(2) reply</div><div class="ptype">Notice</div></div>
+        <div class="pcbody"><span class="tag">[Role]</span> Senior CA, 20 yrs direct-tax litigation.<br/><span class="tag">[Task]</span> Draft reply to Sec 143(2) for AY <span class="var">{year}</span>.<br/><span class="tag">[Issues]</span> <span class="var">{paste}</span>.<br/><span class="tag">[Format]</span> Formal letter. Indian English. Cite sections. Mark unknowns as [info awaited].</div>
+        <div class="pcfoot">Use with Claude</div>
+      </div>
+      <div class="prompt-card f point">
+        <div class="pchead"><div class="ptitle">Audit checklist</div><div class="ptype">Workpaper</div></div>
+        <div class="pcbody"><span class="tag">[Role]</span> Audit manager, mid-sized CA firm.<br/><span class="tag">[Task]</span> Statutory audit checklist for <span class="var">{industry}</span>, ₹<span class="var">{Cr}</span>Cr turnover.<br/><span class="tag">[Cover]</span> Revenue, inventory, fixed assets, payroll, GST/TDS, RPT, contingents.<br/><span class="tag">[Format]</span> Markdown table — Step / Doc / Risk.</div>
+        <div class="pcfoot">Use with ChatGPT</div>
+      </div>
+      <div class="prompt-card f point">
+        <div class="pchead"><div class="ptitle">Tax position memo</div><div class="ptype">Advisory</div></div>
+        <div class="pcbody"><span class="tag">[Role]</span> Tax technical partner.<br/><span class="tag">[Task]</span> Draft a memo on <span class="var">{issue}</span> for AY <span class="var">{year}</span>.<br/><span class="tag">[Structure]</span> Facts / Issue / Provisions / Precedents (SC, HC, ITAT) / Contrary view / Conclusion + IND AS 12.<br/><span class="tag">[Format]</span> 1-page. Verify citations.</div>
+        <div class="pcfoot">Use with Claude</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 24 — PROMPTS · TRADING ============ -->
+<section class="slide" id="s24">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">02.6</span><span class="label">Prompt Library · Share Market & Trading</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Ready-to-use · Traders</div>
+      <h2 class="section">Three prompts. <em>Run them daily.</em></h2>
+    </div>
+    <div class="cols-3">
+      <div class="prompt-card t point">
+        <div class="pchead"><div class="ptitle">Earnings call summary</div><div class="ptype">Pre-market</div></div>
+        <div class="pcbody"><span class="tag">[Role]</span> Buy-side analyst.<br/><span class="tag">[Task]</span> Summarise concall for <span class="var">{ticker}</span>.<br/><span class="tag">[Format]</span> 5 bullets — Beat/Miss · Guidance · Margin · Surprise · Trade angle. Then a 3-row table for revenue / EBITDA / PAT vs consensus.</div>
+        <div class="pcfoot">Use with Claude</div>
+      </div>
+      <div class="prompt-card t point">
+        <div class="pchead"><div class="ptitle">News sentiment scan</div><div class="ptype">Live</div></div>
+        <div class="pcbody"><span class="tag">[Role]</span> Market sentiment desk.<br/><span class="tag">[Task]</span> Find every news from last 24h on <span class="var">{stock / sector}</span>.<br/><span class="tag">[Format]</span> Table — Headline / Source / Sentiment / Severity / Takeaway. End with score (-5 to +5) + tomorrow's catalyst.</div>
+        <div class="pcfoot">Use with Perplexity</div>
+      </div>
+      <div class="prompt-card t point">
+        <div class="pchead"><div class="ptitle">Sector rotation thesis</div><div class="ptype">Strategy</div></div>
+        <div class="pcbody"><span class="tag">[Role]</span> Macro strategist.<br/><span class="tag">[Inputs]</span> Repo <span class="var">{x}</span>, CPI <span class="var">{x}</span>, USD/INR <span class="var">{x}</span>, Brent <span class="var">{x}</span>, 10Y <span class="var">{x}</span>.<br/><span class="tag">[Task]</span> 1-page rotation thesis for next 6 months — OW / Neutral / UW for 11 NIFTY sectors. Top 3 OW + UW with proxy stocks.</div>
+        <div class="pcfoot">Use with Claude or Perplexity</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 25 — PROMPTS · METALS ============ -->
+<section class="slide" id="s25">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">02.7</span><span class="label">Prompt Library · Diamond & Metal Markets</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Ready-to-use · Diamond / Metal Markets</div>
+      <h2 class="section">Three prompts. <em>Use every Monday.</em></h2>
+    </div>
+    <div class="cols-3">
+      <div class="prompt-card m point">
+        <div class="pchead"><div class="ptitle">Daily metals briefing</div><div class="ptype">Pre-market</div></div>
+        <div class="pcbody"><span class="tag">[Role]</span> Senior commodities desk analyst.<br/><span class="tag">[Task]</span> Today's brief — Gold, Silver, Copper, Aluminium.<br/><span class="tag">[Cover]</span> Spot + 1d/1w % move (table) · Top 3 drivers · 48-hr data releases · Bias (bull/bear/range).<br/><span class="tag">[Format]</span> 1-page brief + disclaimer.</div>
+        <div class="pcfoot">Use with Perplexity</div>
+      </div>
+      <div class="prompt-card m point">
+        <div class="pchead"><div class="ptitle">Inventory revaluation memo</div><div class="ptype">Costing</div></div>
+        <div class="pcbody"><span class="tag">[Role]</span> CMA in a metals trading firm.<br/><span class="tag">[Task]</span> Revalue stock at <span class="var">{FIFO / weighted-avg}</span>.<br/><span class="tag">[Inputs]</span> Opening stock + monthly purchases (paste) + closing rate.<br/><span class="tag">[Output]</span> Revaluation table + variance vs book + 3-line CFO note.</div>
+        <div class="pcfoot">Use with Claude</div>
+      </div>
+      <div class="prompt-card m point">
+        <div class="pchead"><div class="ptitle">Hedge policy memo</div><div class="ptype">Board paper</div></div>
+        <div class="pcbody"><span class="tag">[Role]</span> Treasury head.<br/><span class="tag">[Task]</span> Board memo on hedging <span class="var">{commodity}</span> exposure of <span class="var">{₹X Cr}</span>.<br/><span class="tag">[Cover]</span> Risk appetite · Instruments (futures / options / forwards) · Cost · Accounting · 3 scenarios.<br/><span class="tag">[Format]</span> 2 pages, board-ready, end with recommendation.</div>
+        <div class="pcfoot">Use with Claude</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 26 — COMMON MISTAKES ============ -->
+<section class="slide" id="s26">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">02.8</span><span class="label">Prompt Engineering · Six traps</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Six traps that ruin your output</div>
+      <h2 class="section">Stop doing these. <em>Today.</em></h2>
+    </div>
+    <div class="cols-3 rows-2" style="grid-template-rows:1fr 1fr">
+      <div class="mistake point"><div class="mnum">Mistake 01</div><h4 class="mname">Too vague</h4><p class="mfix">"Write something about taxes." → AI guesses. <strong>Fix:</strong> add role, task, format.</p></div>
+      <div class="mistake point"><div class="mnum">Mistake 02</div><h4 class="mname">No role assignment</h4><p class="mfix">Without a role, AI defaults to generic. <strong>Fix:</strong> "You are a..." opens every prompt.</p></div>
+      <div class="mistake point"><div class="mnum">Mistake 03</div><h4 class="mname">No format spec</h4><p class="mfix">Wall of text or bullets? Specify. <strong>Fix:</strong> "Output as a 3-column table."</p></div>
+      <div class="mistake point"><div class="mnum">Mistake 04</div><h4 class="mname">One-shot expectation</h4><p class="mfix">First answer is rarely best. <strong>Fix:</strong> iterate. "Shorter." "More formal."</p></div>
+      <div class="mistake point"><div class="mnum">Mistake 05</div><h4 class="mname">Pasting client PII</h4><p class="mfix">Names, PAN, account nos = DPDP risk. <strong>Fix:</strong> use [Client A], [PAN] placeholders.</p></div>
+      <div class="mistake point"><div class="mnum">Mistake 06</div><h4 class="mname">Trusting first answer</h4><p class="mfix">Confident ≠ correct. <strong>Fix:</strong> verify numbers, check section refs, use judgment.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 27 — PROMPT LIBRARY TIERS ============ -->
+<section class="slide" id="s27">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">02.9</span><span class="label">Prompt Engineering · Build the library</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">The compounding play</div>
+      <h2 class="section">Build <em>your own</em> prompt library.</h2>
+      <p class="lead">Three tiers. Move every prompt up the ladder over time.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier tier-1 point">
+        <div class="tnum">Tier 01</div>
+        <h3 class="tname">Raw prompts</h3>
+        <p class="tdesc">Save every prompt that worked. Title · Persona · Use case · Prompt · Notes — five columns in Notion or Sheets.</p>
+        <div class="ttool">Tool: Notion · Apple Notes · Sheets</div>
+      </div>
+      <div class="tier tier-2 point">
+        <div class="tnum">Tier 02</div>
+        <h3 class="tname">Templates with variables</h3>
+        <p class="tdesc">Replace specifics with {placeholders}. One template handles 20 cases. Reuse without rewriting.</p>
+        <div class="ttool">Tool: Notion templates · text expander</div>
+      </div>
+      <div class="tier tier-3 point">
+        <div class="tnum">Tier 03</div>
+        <h3 class="tname">Custom GPTs · Claude Projects</h3>
+        <p class="tdesc">Bake best templates into a dedicated AI workspace. Knowledge files, system prompt, your tone.</p>
+        <div class="ttool">Tool: ChatGPT Custom GPT · Claude Projects</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 28 — S2 TAKEAWAYS ============ -->
+<section class="slide" id="s28">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">02·R</span><span class="label">Session 2 · Recap</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Session 2 · Takeaways</div>
+      <h2 class="section">Carry into <em>tomorrow.</em></h2>
+    </div>
+    <div class="takeaways">
+      <div class="tk point"><div class="tknum">Takeaway 01</div><div class="tkbig">Specific input → <em>specific output.</em></div><div class="tknote">Vague in, vague out. Always.</div></div>
+      <div class="tk point"><div class="tknum">Takeaway 02</div><div class="tkbig"><em>Who + What + How</em> fixes 80%.</div><div class="tknote">Three slots, one professional output</div></div>
+      <div class="tk point"><div class="tknum">Takeaway 03</div><div class="tkbig">Iterate. <span class="hl">Don't accept</span> the first answer.</div><div class="tknote">"Shorter." "More formal." "Cite the section."</div></div>
+      <div class="tk point"><div class="tknum">Takeaway 04</div><div class="tkbig">Build a <em>prompt library.</em> Compound forever.</div><div class="tknote">Tier 1 → Tier 2 → Tier 3</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 29 — BEST PRACTICES ============ -->
+<section class="slide" id="s29">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">02.10</span><span class="label">Day 01 · Working principles</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Working principles</div>
+      <h2 class="section">Eight rules. <em>Stick to them.</em></h2>
+    </div>
+    <div class="principles">
+      <div class="princ point"><div class="prn">01</div><div class="prt">Make a project</div><div class="prd">Group related chats — context stays.</div></div>
+      <div class="princ point"><div class="prn">02</div><div class="prt">Set instructions once</div><div class="prd">Tell AI your role, firm, tone — reuse.</div></div>
+      <div class="princ point"><div class="prn">03</div><div class="prt">Use the formula</div><div class="prd">WHO + WHAT + HOW. Always.</div></div>
+      <div class="princ point"><div class="prn">04</div><div class="prt">Enable thinking mode</div><div class="prd">Slower models = better answers for analysis.</div></div>
+      <div class="princ point"><div class="prn">05</div><div class="prt">Iterate, don't restart</div><div class="prd">Refine the same chat for 3-5 turns.</div></div>
+      <div class="princ point"><div class="prn">06</div><div class="prt">Don't dictate logic</div><div class="prd">Tell <em>what</em> you want, not <em>how</em> to think.</div></div>
+      <div class="princ point"><div class="prn">07</div><div class="prt">Verify everything</div><div class="prd">Citations, sections, numbers — cross-check.</div></div>
+      <div class="princ point"><div class="prn">08</div><div class="prt">Stay the boss</div><div class="prd">AI is your intern. You sign the file.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 30 — DPDP ============ -->
+<section class="slide" id="s30">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">02.11</span><span class="label">Compliance · DPDP Act</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Mandatory · Data Protection</div>
+      <h2 class="section">DPDP Act — <em>protect what your client trusted you with.</em></h2>
+    </div>
+    <div class="dpdp">
+      <div class="dp-card bad point">
+        <span class="dphd">✕ Never upload to public AI</span>
+        <h4 class="dpti">The hard NO list</h4>
+        <ul class="bullet-list coral">
+          <li>Real client names</li>
+          <li>PAN, Aadhaar, passport numbers</li>
+          <li>Bank account / card numbers</li>
+          <li>Phone numbers, full addresses</li>
+          <li>Anything personally identifiable (PII)</li>
+        </ul>
+      </div>
+      <div class="dp-card good point">
+        <span class="dphd">✓ Always use</span>
+        <h4 class="dpti">The safe pattern</h4>
+        <ul class="bullet-list green">
+          <li>Dummy data while practising</li>
+          <li>[Client A], [PAN], [₹X] placeholders</li>
+          <li>Anonymised case-study format</li>
+          <li>Internal / enterprise AI for live data</li>
+          <li>Customer consent + transparency</li>
+        </ul>
+      </div>
+    </div>
+    <div class="statgrid">
+      <div class="stat point" style="border-color:rgba(233,75,60,.2)"><div class="snum" style="color:var(--coral-500)">₹250 Cr</div><div class="slab">Max penalty for failing to safeguard data</div></div>
+      <div class="stat point" style="border-color:rgba(233,75,60,.2)"><div class="snum" style="color:var(--coral-500)">₹50 Cr</div><div class="slab">Max penalty for any other DPDP breach</div></div>
+      <div class="stat point" style="border-color:rgba(233,75,60,.2)"><div class="snum" style="color:var(--coral-500)">Consent</div><div class="slab">Required for any AI processing of client data</div></div>
+      <div class="stat point" style="border-color:rgba(233,75,60,.2)"><div class="snum" style="color:var(--coral-500)">Disclose</div><div class="slab">Tell client when AI is in the loop</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 31 — WRAP / Q&A ============ -->
+<section class="slide" id="s31">
+  <div class="slide-header">
+    <div class="section-tag"><span class="num">·</span><span class="label">Day 01 · Wrap & Q&A</span></div>
+    <div class="brand-mark">CA Abhinav Sharma <span class="div">·</span> <span class="accent">Day 01</span></div>
+  </div>
+  <div class="slide-body">
+    <div class="slide-headline">
+      <div class="eyebrow">Day 01 · Wrap</div>
+      <h2 class="section">"AI won't replace professionals. <span class="hl">Professionals who use AI will.</span>"</h2>
+    </div>
+    <div class="wrap-grid">
+      <div class="wrap-l">
+        <div class="tiny" style="color:var(--gold-500);font-weight:700">Top five takeaways</div>
+        <div class="wrap-tk-list">
+          <div class="wt point"><span class="wtn">01</span><span>AI is a pattern machine. Not magic, not a threat.</span></div>
+          <div class="wt point"><span class="wtn">02</span><span>Five tools cover 95% of needs.</span></div>
+          <div class="wt point"><span class="wtn">03</span><span>Finance, equity, metals — every market has its AI playbook.</span></div>
+          <div class="wt point"><span class="wtn">04</span><span>WHO + WHAT + HOW fixes 80% of bad prompts.</span></div>
+          <div class="wt point"><span class="wtn">05</span><span>Build your prompt library. Compound forever.</span></div>
+        </div>
+      </div>
+      <div class="wrap-r point">
+        <div class="wrl">Questions · Tomorrow Day 02</div>
+        <div class="wrn">CA Abhinav Sharma</div>
+        <div class="wrm">
+          <div class="wrline">📱 9518587347</div>
+          <div class="wrline">📩 fcaabhinavsharma@gmail.com</div>
+          <div class="wrline"><span class="li-icon" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.43zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></span> &nbsp;LinkedIn</div>
+        </div>
+        <div class="wrhw">Homework → write 3 prompts before tomorrow</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="controls">
+  <button class="ctrl-btn" id="prevBtn" aria-label="Previous">‹</button>
+  <button class="ctrl-btn" id="nextBtn" aria-label="Next">›</button>
+</div>
+
+<script>
+const POINTS={1:0,2:4,3:2,4:0,5:3,6:5,7:8,8:9,9:11,10:11,11:11,12:3,13:6,14:5,15:5,16:6,17:4,18:0,19:3,20:3,21:3,22:5,23:3,24:3,25:3,26:6,27:3,28:4,29:8,30:6,31:6};
+const TOTAL=31;
+let cur=1,pt=0;
+function show(n){if(n<1||n>TOTAL)return;document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));const e=document.getElementById('s'+n);if(!e)return;e.classList.add('active');cur=n;pt=0;hidePoints(n);document.getElementById('curSlide').textContent=String(n).padStart(2,'0');document.getElementById('totSlide').textContent=String(TOTAL).padStart(2,'0');document.getElementById('progressBar').style.width=(n/TOTAL*100)+'%';if(POINTS[n]===0)revealAll(n);history.replaceState(null,'','?slide='+n)}
+function hidePoints(n){const s=document.getElementById('s'+n);if(s)s.querySelectorAll('.point').forEach(p=>p.classList.remove('visible'))}
+function revealAll(n){const s=document.getElementById('s'+n);if(s)s.querySelectorAll('.point').forEach(p=>p.classList.add('visible'))}
+function nextPoint(){const s=document.getElementById('s'+cur);if(!s)return false;const p=s.querySelectorAll('.point');if(pt<p.length){p[pt].classList.add('visible');pt++;return true}return false}
+function prevPoint(){const s=document.getElementById('s'+cur);if(!s)return false;const p=s.querySelectorAll('.point');if(pt>0){pt--;p[pt].classList.remove('visible');return true}return false}
+function next(){if(POINTS[cur]>0&&pt<POINTS[cur]){nextPoint()}else if(cur<TOTAL){show(cur+1)}}
+function prev(){if(pt>0){prevPoint()}else if(cur>1){show(cur-1);const s=document.getElementById('s'+cur);const p=s.querySelectorAll('.point');pt=p.length;p.forEach(x=>x.classList.add('visible'))}}
+document.getElementById('nextBtn').onclick=next;
+document.getElementById('prevBtn').onclick=prev;
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}else if(e.key==='ArrowLeft'){e.preventDefault();prev()}else if(e.key==='Home')show(1);else if(e.key==='End'){show(TOTAL);revealAll(TOTAL)}else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen()}});
+let tS=0;document.addEventListener('touchstart',e=>{tS=e.changedTouches[0].screenX});document.addEventListener('touchend',e=>{const t=e.changedTouches[0].screenX;if(t<tS-50)next();if(t>tS+50)prev()});
+const prm=new URLSearchParams(location.search);
+const init=parseInt(prm.get('slide'))||1;
+const allM=prm.get('all')==='1';
+const revM=prm.get('reveal')==='1';
+if(allM){document.querySelector('.controls').style.display='none';document.querySelector('.hud').style.display='none';document.body.style.overflow='auto';document.body.style.height='auto';document.documentElement.style.overflow='auto';document.documentElement.style.height='auto';document.querySelectorAll('.slide').forEach(s=>{s.style.position='relative';s.style.display='flex';s.style.height='100vh';s.style.borderBottom='2px solid var(--gold-500)';s.classList.add('active');s.querySelectorAll('.point').forEach(p=>p.classList.add('visible'))});document.querySelector('.deck').style.height='auto'}else{show(init);if(revM)revealAll(init)}
+</script>
+</body>
+</html>
